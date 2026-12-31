@@ -1,12 +1,26 @@
-import shutil
+import os
 import random
+import shutil
 from pathlib import Path
 from time import sleep
 from playwright.sync_api import sync_playwright
 
-ORIGEM = Path(r"C:\Users\Leandro\AppData\Local\Microsoft\Edge\User Data")
-DESTINO = Path(r"C:\playwright-edge")
-PERFIL = "Default"
+# Usa os dados locais do usuário atual por padrão no Windows.
+# Defina estas variáveis de ambiente se o perfil do Edge estiver em outro local.
+LOCAL_APP_DATA = Path(os.environ.get("LOCALAPPDATA", Path.home() / "AppData" / "Local"))
+ORIGEM = Path(
+    os.environ.get(
+        "EDGE_USER_DATA_DIR",
+        LOCAL_APP_DATA / "Microsoft" / "Edge" / "User Data",
+    )
+)
+DESTINO = Path(
+    os.environ.get(
+        "PLAYWRIGHT_EDGE_USER_DATA_DIR",
+        LOCAL_APP_DATA / "Playwright" / "Edge User Data",
+    )
+)
+PERFIL = os.environ.get("EDGE_PROFILE", "Default")
 
 # Copia o perfil só se ainda não foi copiado
 if not (DESTINO / PERFIL).exists():
